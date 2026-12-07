@@ -11,7 +11,7 @@
 
 -------------------------------------------------------------------------------------------------------------------------------
 
-#### Capitulo 1 - Visualização de dados (paginas 24 a 58) #####
+#### Capitulo 1 - Visualização de dados (paginas 24 a 39) #####
   
 library(tidyverse) # Esse pacote carrega outros varios que é de uso diario
 library(palmerpenguins) # Esse eu ja tinha instalado, está no pacotes do inicio
@@ -107,7 +107,7 @@ ggplot(
   ) +
   scale_color_colorblind() # Cores amigaveis
 
-#### Exercicios capitulo 1 ####
+#### Exercicios capitulo 1 PRIMEIROS PASSOS ####
 
 # 1 - How many rows are in penguins ? How many columns?
 glimpse(penguins) # tenho de ativar o pacote do tidy e usar o glimpse
@@ -171,3 +171,94 @@ ggplot(data = penguins,
   geom_point()
 
 # ficou uma merda mas deu certo.
+
+# 6 -  What does the na.rm argument do in geom_point() ? What is the default value of the argument? 
+# Create a scatterplot where you successfully use this argument set to TRUE .
+ggplot(data = penguins,
+       mapping = aes(x = year, y = body_mass, colour = species)
+) +  
+  geom_point(na.rm = TRUE)
+
+# Ele remove os NAs dos seus dados que está usando. Assim não aparece a mensagem de aviso
+
+# 7 - Add the following caption to the plot you made in the previous exercise: 
+# “Data come from the palmerpenguins package.” Hint: Take a look at the documentation for labs() .
+
+ggplot(data = penguins,
+       mapping = aes(x = year, y = body_mass, colour = species)
+) +  
+  geom_point(na.rm = TRUE) +
+  labs(caption = "Data come from the palmerpenguins package")
+
+# 8 -  Re-create the following visualization. What aesthetic should bill_depth_mm be mapped to? 
+# And should it be mapped at the global level or at the geom level?
+
+#Primeira parte
+ggplot(
+  data = penguins,
+  mapping = aes(x = flipper_length_mm, y = body_mass_g)
+) +
+  geom_point(na.rm = TRUE, mapping = aes(colour = bill_depth_mm)) +
+  geom_smooth(method = "auto") +
+  labs(
+    title = "Massa corporal por comprimento das nadadeiras",
+    subtitle = "Dimensões de Adelie, Chinstrap e Gentoo",
+    x = "Comprimento das nadadeiras (mm)",
+    y = "Massa corporal (g)",
+    colour = "Profundidade do bico (mm)"
+  )
+?geom_smooth() # usei o metodo "auto" e está como o do livro
+# A variável `bill_depth_mm` deve ser mapeada para a estética de cor no nível da `geom`, 
+# Pois o objetivo é diferenciar os pontos de acordo com a profundidade do bico, sem 
+# afetar a aparência da linha de suavização.
+
+# 9 -  Run this code in your head and predict what the output will look like. 
+# Then, run the code in R and check your predictions.
+
+ggplot( 
+  data = penguins, 
+  mapping = aes(x = flipper_length_mm, y = body_mass_g, color = island) 
+  ) + 
+  geom_point() + 
+  geom_smooth(se = FALSE)
+?geom_smooth()
+
+# imaginei que o grafico ficaria como ficou em relação as ilhas e as cores dos pontos.
+# Mas não entendi o tal do se = false, então fui pesquisar e é " A faixa de intervalo 
+# de confiança da linha de tendência, que nesse caso não será exibida no gráfico"
+
+# 10 - Will these two graphs look different? Why/why not?
+
+# antes de rodar o codigo, digo que não.
+
+ggplot( 
+  data = penguins, 
+  mapping = aes(x = flipper_length_mm, y = body_mass_g) 
+  ) + 
+  geom_point() + 
+  geom_smooth() 
+
+-------------------------------------------------------------------------------#
+
+Pggplot() + 
+  geom_point( 
+    data = penguins, 
+    mapping = aes(x = flipper_length_mm, y = body_mass_g) 
+    ) + 
+  geom_smooth( 
+    data = penguins, 
+    mapping = aes(x = flipper_length_mm, y = body_mass_g) 
+    )
+
+# Por que ? Os dois gráficos apresentam a mesma visualização, pois utilizam a 
+# mesma base de dados (penguins) e os mesmos mapeamentos estéticos para os eixos X e Y. 
+# A diferença está na forma como essas informações são declaradas: no primeiro gráfico, 
+# os dados e os mapeamentos são definidos globalmente em ggplot(), sendo herdados pelas camadas; 
+# no segundo, são definidos individualmente em cada camada (geom_point() e geom_smooth()).
+#### Capitulo 1 - GGplots (40 a 41) ####
+
+#### Capitulo 1 - Visualizando as distribuições (41 a 45) ####
+#### Exercicios capitulo 1 Visualizando as distribuições ####
+#### Capitulo 1 - Visualizando as Relações (46 a 55) ####
+#### Exercicios capitulo 1 Visualizando as relações ####
+#### Final de capitulo 1 ####
