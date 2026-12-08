@@ -9,8 +9,15 @@
 # "nycflights13", "openxlsx", "palmerpenguins", "repurrrsive", "tidymodels",
 # "writexl"))
 
+  
 -------------------------------------------------------------------------------------------------------------------------------
+#CARREGUE OS PACOTES A SEGUIR ANTES DE INICIAR AS ATIVIDADES
+library(tidyverse)  
+library(palmerpenguins)
+library(ggthemes)
+...
 
+-------------------------------------------------------------------------------------------------------------------------------
 #### Capitulo 1 - Visualização de dados (paginas 24 a 39) #####
   
 library(tidyverse) # Esse pacote carrega outros varios que é de uso diario
@@ -257,8 +264,108 @@ Pggplot() +
 # no segundo, são definidos individualmente em cada camada (geom_point() e geom_smooth()).
 #### Capitulo 1 - GGplots (40 a 41) ####
 
+# Os primeiros dois argumentos do ggplot são os mais importantes, sendo esses o "data" e o "mapping"
+ggplot(
+  data = penguins,
+  mapping = aes(x = flipper_length_mm, y = body_mass_g)
+) +
+  geom_point()
+# E o mesmo pode ser mais curto, como: 
+ggplot(penguins, aex(x = flipper_lenght_mm, y = body_mass_g)) +
+  geom_point()
+# Futuramente sera mostrado o mesmo usando o pipe -> |> que vai permitir criar um plot assim:
+penguins |>
+  ggplot(penguins, aex(x = flipper_lenght_mm, y = body_mass_g)) +
+  geom_point()
+
 #### Capitulo 1 - Visualizando as distribuições (41 a 45) ####
+
+# a forma que voce ira visualizar certa informação depende do tipo de variavel, sendo categorica 
+# ou numerica. 
+
+# Primeiro falaremos sobre a variavel categorica - Com um pequeno conjunto de valores, essa varaivel
+# pode ser vista por grafico de barra, por exemplo a seguir, que as barras apontam pro numero de 
+# observações ocorridas em cada valor de x
+
+ggplot(penguins,aes(x=species)) +
+  geom_bar()
+
+# É preferivel que seja ordenado por onde de contagem, da mais freuqnete para a menos, como a função
+# "fct_infreq()" que será melhor explicada no capitulo 16
+
+ggplot(penguins,aes(x= fct_infreq(species))) +
+  geom_bar()
+
+# Agora para uma variavel numerica ou quantitativa se neste ultimo caso voce ter uma boa gama de valores 
+# numericos que podem ser trabalhados. As variaveis numericas podem ser continuam ou discretas
+# A visualização mais comum para as continuas é a de histograma, por exemplo a seguir
+
+ggplot(penguins, aes(x=body_mass_g)) +
+  geom_histogram(binwidth = 100)
+# Observação, eu Gabriel sei que tem outras formas de fazer isso, de forma mais simples, mas o livro foca
+# no uso do ggplot, que é o que estou aprendendo
+
+# seguindo... "bindwidth" nos fornece os intervalos dos histograma com esse argumento, que mensura as
+# unidades por intervalo, caso eu trabalhe com histograma, eu devo explorar os valores desse argumento para
+# ver o que se encaixa melhor em meus dados. Pois ele muda muita coisa
+
+# Uma visualização alterantiva é por densidade, que mostra uma distribuição mais continua em linha, por exemplo
+# É como se a linha ficasse apoiada no topo dos blocos, no geral esse grafico é menos informativo, mas mostra moda
+# e Assimetria 
+
+ggplot(penguins, aes(x = body_mass_g)) +
+  geom_density()
+
 #### Exercicios capitulo 1 Visualizando as distribuições ####
-#### Capitulo 1 - Visualizando as Relações (46 a 55) ####
+
+# 1- Make a bar plot of species of penguins, where you assign species
+# to the y aesthetic. How is this plot different?
+
+ggplot(penguins, aes(y = species)) +
+  geom_bar()
+
+# Basicamente inverteu, agora o eixo x é a contagem de visualizações, claramente não é a forma mais
+# tradicional de um histograma
+
+# 2 - How are the following two plots different? Which aesthetic, color or
+# fill, is more useful for changing the color of bars?
+
+ggplot(penguins, aes(x = species)) +
+  geom_bar(color = "red")
+
+# esse de cima é que o contorno das barras ficou vermelho, pode ser melhor usado quando
+# as barras estão muito juntas
+
+ggplot(penguins, aes(x = species)) +
+  geom_bar(fill = "red")
+
+# esse de cima é que as barras ficaram vermelhas, neste caso, ela toda e assim vejo que
+# é uma escolha estetica e também caso eu queira diferenciar o que cada barra representa
+
+# 3 - What does the bins argument in geom_histogram() do
+ggplot(penguins, aes(x=body_mass_g)) +
+  geom_histogram(bins = 2000)
+
+# parece que p invero do "binwidth" , eu não entendi muito bem
+# ... "O argumento bins determina em quantas classes (intervalos) os dados serão divididos 
+# para construir o histograma, ou seja, o numero deles. Já o binwidth é a largura desses intervalo
+
+ggplot(penguins, aes(x=body_mass_g)) +
+  geom_histogram(binwidth = 10, bins = 2000)
+
+# 4 - Make a histogram of the carat variable in the diamonds dataset that is
+# available when you load the tidyverse package. Experiment with
+# different binwidth values. What value reveals the most interesting
+# patterns?
+
+ggplot(diamonds, aes(x=carat))+
+  geom_histogram(binwidth = 0.010)
+
+# Eu não sei o que é carat, mas tem que diminuir muito a largura das barras para visualizar os padrões
+# que por exemplo, entre 0 e 1, 1 e 2, 2 e 3 há contagens muito altas no inicio dos intervalos e os
+# os mesmos diminuem ao fim do intervalo, e o padrão se repete
+
+
+#### Capitulo 1 bins = #### Capitulo 1 - Visualizando as Relações (46 a 55) ####
 #### Exercicios capitulo 1 Visualizando as relações ####
 #### Final de capitulo 1 ####
