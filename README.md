@@ -15,3 +15,5 @@ Além do aprendizado em R, também estou utilizando este projeto para me familia
 **07/12** – Concluí os exercícios restantes da primeira parte e organizei o conteúdo restante do capítulo.
 
 **08/12** – Renomeei o script e desenvolvi novas atividades, incluindo exercícios de visualização de dados. Hoje, avancei um pouco menos devido a outros compromissos durante a manhã e à tarde.
+
+**10/12** – Fiz a parte teorica relacionada a como plotar e visualizar relações, podendo ser categoricas ou numericas

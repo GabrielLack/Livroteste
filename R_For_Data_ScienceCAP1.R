@@ -367,5 +367,62 @@ ggplot(diamonds, aes(x=carat))+
 
 
 #### Capitulo 1 bins = #### Capitulo 1 - Visualizando as Relações (46 a 55) ####
+
+# Para visualizar relações, deve se ter pelo menos duas variaveis mapeadas (mapped) no
+# plot (aesthetics) Aqui será apresentados plots gerais para essas visualizações
+
+# Variavel numerica e categorica
+# Neste caso pode ser usado box-plots lado a lado com pontos de medidas (percentiles) que 
+# vai descrever a distribuição
+
+# IQR - distancia do alcance dos dados, como por exemplo o bloco do box-plot
+# indo de 25 -> 50 -> 75. Quanto um ponto esta a 1.5 de distancia do seu IQR, é considerado 
+# um outlier. A linha representa a distribuição dos pontos
+
+# Vamos seguir usando o "geom_boxplot()"
+
+ggplot(penguins, aes(x = species, y = body_mass_g)) +
+  geom_boxplot()
+
+# Agora de forma alternativa o "geom_density()"
+
+ggplot(penguins, aes(x = body_mass_g, colour = species)) +
+  geom_density(linewidth = 0.75) # aletrado a espessura da linha
+
+# Podemos também pintar as partes de baixo da linha, deixando mais transparente (0) ou opaca (0.5)
+# Usando o "fill"
+
+ggplot(penguins, aes(x = body_mass_g, colour = species, fill = species)) +
+  geom_density(alpha = 0.5)
+
+# Duas variaveis categoricas no qual pode ser feito a visualização em barras entre as duas variaveis. 
+# Por exemplo entre ilhas e speceis, ou seja, a distribuição de especies em cada ilha.
+
+ggplot(penguins, aes(x = island, fill = species)) +
+  geom_bar()
+
+# agora deixando um pouco mais complexo, o proximo é de frequencia, criado pela "position = fill"
+# Com esse, conseguimos visualiar suas proporções nas ilhas, como por exemplo o Gentoo que representa
+# quase 75% da contagem na ilha Biscoe
+
+ggplot(penguins, aes(x=island, fill = species))+
+  geom_bar(position = "fill")
+
+# tres ou mais variavies, nos vimos que adicionando esthetics e layers, podemos incorporar mais varaveis
+# em nosso plot, adicionando aesthetics adicionais, por exemplo a seguir:
+
+ggplot(penguins, aes(x = flipper_length_mm, y=body_mass_g)) +
+  geom_point(aes(colour = species, shape = island))
+
+# as vezes assim fica dificil de entender, assim outra opção util para variaveis categoricas é
+# dividir o grafico em "facets", por exemplo: "facet_wrap()". 
+# Para isso, o primeiro argumento do mesmo é na formula segundo de um " ~ " que é uma variavel categorica
+# Neste caso, as ilhas.
+# Logo:
+
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point(aes(colour = species, shape = species)) +
+  facet_wrap(~island)
+
 #### Exercicios capitulo 1 Visualizando as relações ####
 #### Final de capitulo 1 ####
