@@ -1,9 +1,17 @@
-# Livroteste
-R for Data Science
+# R for Data Science
 
-Estou fazendo isso para me exercitar, entender como funciona os pacotes, acredito que esse livro me ajude em muita coisa
-Além isso, estou fazendo isso para entender como funciona o GitHUB desktop
+Este repositório reúne exercícios e códigos desenvolvidos durante meus estudos do livro *R for Data Science*.
 
-06/12 - estou cansado mas fiz do 1 ao 5. Percebi que o capitulo 1 esta dividido em tres partes e estou finalizando a primeira.
-07/12 - Fiz o restante dos exercicios da primeira parte e organizei o restante do capitulo.
-08/12 - Renomiei o script, fiz mais atividades e visualização de dados, hoje foi pouca coisa pois tive atividades durante a manha e aora a tarde tenho outros compromissos.
+O objetivo é praticar a linguagem R, compreender o funcionamento de seus principais pacotes e desenvolver habilidades de manipulação, análise e visualização de dados.
+
+Além do aprendizado em R, também estou utilizando este projeto para me familiarizar com o **GitHub Desktop**, aprendendo a organizar arquivos, acompanhar alterações e gerenciar versões dos scripts.
+
+## Diário de estudos
+
+### Dezembro de 2026
+
+**06/12** – Mesmo estando cansado, consegui realizar as atividades de 1 a 5. Percebi que o capítulo 1 está dividido em três partes e estou finalizando a primeira.
+
+**07/12** – Concluí os exercícios restantes da primeira parte e organizei o conteúdo restante do capítulo.
+
+**08/12** – Renomeei o script e desenvolvi novas atividades, incluindo exercícios de visualização de dados. Hoje, avancei um pouco menos devido a outros compromissos durante a manhã e à tarde.
