@@ -425,4 +425,42 @@ ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
   facet_wrap(~island)
 
 #### Exercicios capitulo 1 Visualizando as relações ####
+
+# 1- The mpg data frame that is bundled with the ggplot2 package contains 234 observations collected by the US Environmental Protection Agency 
+# on 38 car models. Which variables in mpg are categorical? Which variables are numerical? (Hint: Type ?mpg to read the documentation for the dataset.) 
+# How can you see this information when you run mpg ?
+
+print(mpg)
+# para mim as categoricas são : manufacturer,model,trans, drv, fl e class 
+# Para mim as numericas são : displ,  year,   cyl, cty e hwy
+
+?mpg # vejo apenas o que cada coluna é sem as abreviações e brevemente o que significam
+
+# 2 - Make a scatterplot of hwy versus displ using the mpg data frame. 
+# Next, map a third, numerical variable to color , then size , then both color and size , and then shape . 
+# How do these aesthetics behave differently for categorical versus numerical variables?
+
+ggplot(
+  data = mpg,
+  mapping = aes(x = hwy , y= displ)) +
+  geom_point() # relação negativa de quanto maior a cc do motor, menor o a distancia percorrida por galão
+
+ggplot(
+  data = mpg,
+  mapping = aes(x= hwy, y = displ, shape = cty))+
+  geom_point(shape = cty)
+
+# Enfim, Bom da forma que apliquei eu não vejo que se comportaram fora do comum, se voce bota apenas a cor
+# voce ve bolinha pequenas com cores diferentes, mas não consegue diferenciar muito bem, ao adicionar o tamanho
+# + a cor, ai sim voce ve de forma mais clara e didatica as relações. Não compreendi bem a pergunta, tenho que repensar
+
+# 3 - In the scatterplot of hwy versus displ , what happens if you map a third variable to linewidth ?
+
+ggplot(
+  data = mpg,
+  mapping = aes(x = hwy, y = displ, colour = cty))+
+  geom_density(linewidth = 0.5)
+
+# não consegui, sem cabeça
+
 #### Final de capitulo 1 ####
