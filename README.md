@@ -17,4 +17,5 @@ Além do aprendizado em R, também estou utilizando este projeto para me familia
 **08/12** – Renomeei o script e desenvolvi novas atividades, incluindo exercícios de visualização de dados. Hoje, avancei um pouco menos devido a outros compromissos durante a manhã e à tarde.
 
 **10/12** – Fiz a parte teorica relacionada a como plotar e visualizar relações, podendo ser categoricas ou numericas
+
 **13/12** – Falhei com os exercícios, vou tentar novamente com a cabeça fresca
