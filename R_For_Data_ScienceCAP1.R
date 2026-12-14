@@ -442,25 +442,118 @@ print(mpg)
 
 ggplot(
   data = mpg,
-  mapping = aes(x = hwy , y= displ)) +
+  mapping = aes(x = hwy , y= displ)) + # aqui errei, x e y são o inverso
   geom_point() # relação negativa de quanto maior a cc do motor, menor o a distancia percorrida por galão
 
 ggplot(
   data = mpg,
-  mapping = aes(x= hwy, y = displ, shape = cty))+
-  geom_point(shape = cty)
+  mapping = aes(x= hwy, y = displ, colour = class))+
+  geom_point()
 
-# Enfim, Bom da forma que apliquei eu não vejo que se comportaram fora do comum, se voce bota apenas a cor
-# voce ve bolinha pequenas com cores diferentes, mas não consegue diferenciar muito bem, ao adicionar o tamanho
-# + a cor, ai sim voce ve de forma mais clara e didatica as relações. Não compreendi bem a pergunta, tenho que repensar
+# Dessa forma a legenda mudou, para agora categoricas, no qual por exemplo suv e pickup tem maior displaciment e maior consumo
+# diferente de subcompacto e compacto, que é o inverso
+
+ggplot(
+  data = mpg,
+  mapping = aes(x= hwy, y = displ, shape = cty))+
+  geom_point()
+
+# neste ultimo deu erro e aviso, que para o mesmo deve se usar outro comando para o plto, como "scale_f()" e
+# sugere usar um "Choose a different aesthetic or use `scale_shape_binned()`"
+
+# no fim o ggplot muda só o que está se comparando em cada caso e como as formsa desses pontos mudam, em cor, tamanho, forma e 
+# etc. Além de claro mudar o que voce está comparando. 
 
 # 3 - In the scatterplot of hwy versus displ , what happens if you map a third variable to linewidth ?
 
 ggplot(
   data = mpg,
-  mapping = aes(x = hwy, y = displ, colour = cty))+
-  geom_density(linewidth = 0.5)
+  mapping = aes(x = hwy, y = displ))+
+  geom_point() # Rodei o linewidth e nada mudou, é uma propriedade de linha, não de ponto, logo devo usar
+# geom_density ? Não deu nenhuma mensagem de aviso e os pontos se manteram, nada muda.
+# Geom_density não é a solução, se é um propriedade de linhas, então uso um geom de linhas, que é o
+# Gem_smooth, logo:
 
-# não consegui, sem cabeça
+ggplot(data = mpg, aes(x = displ, y = hwy))+ # mudou a sequencia para melhor visualização da linha
+  geom_point() + # Aqui para manter os pontos
+  geom_smooth(mapping = aes(linewidth = cty)) # aqui para a linha da minha Variavel em relação ao x e y.
+# Oq ue acontece com a linha ? ela tem uma espessura unica mas há a variação entorno da mesma em cinza, e ela segue uma curva
+# que desce e depois sobe, formando um "U", ou seja, muda ao longo do grafico. Apareceu uma mensagem de uso de metodo loess
+# que foi escolhido automaticamente pois não especifiquei o meu metodo. Além disso a legenda cty apareceu sim
+
+ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point() +
+  geom_smooth(linewidth = 3) # a espessua mudou
+
+# 4 - What happens if you map the same variable to multiple aesthetics?
+
+ggplot(
+  data = mpg,
+  mapping = aes(y = hwy, x = displ, colour = cty, size = cty))+
+  geom_point() # Neste caso as duas estão dizendo a mesma coisa, o grafico de certa forma, no visual recebe coisa nova
+# mas está repetindo a informação, para mim. Sobre as legendas, uma fica com a bola maior conforme o consumo na cidade  
+# diminui e a outra fica com a cor mais claro conforme o menor consumo e aparecem duas legendas sim. 
+# Cprreção: aqui eu vejo legendas diferentes também pois serem guias diferentes.
+
+ggplot(
+  data = mpg,
+  mapping = aes(y = hwy, x = displ, colour = cty, size = cty, shape = class))+
+  geom_point()# Agora com shape = class informa que a paleta pode lidar com no maximo 6 valores discretos, e que aqui há 7, Alem disso
+# foi removido 62 linhas que haviam valores perdidos ou fora do alcance, deve ser aquele 1 valor discreto que passou o 
+# limite da função. 
+
+count(mpg, class) # Isso, os valores removidos foram dos SUVs, total de 62.
+
+# 5 - Make a scatterplot of bill_depth_mm versus bill_length_mm and
+# color the points by species. What does adding coloring by species
+# reveal about the relationship between these two variables? What about
+# faceting by species?
+
+ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm))+
+  geom_point() # padrão claro, nenhum, mas a duas nuvens de pontos mais conjuntas, nos quais elas aumentam em 
+# bill depth mm conforme o bill lenght mm aumenta. 
+  
+ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm, colour = species))+
+  geom_point() # agora consigo vizualizar quais pontos são cada especie, azul gentoo, verde chinstrap e vermelho adelie
+# assim também identificar as nuvens de pontos se separam um pouco, formando 3, separando as especies
+# No geral a relação delas são iguais. 
+
+ggplot(data = penguins, aes(x = bill_length_mm, y = bill_depth_mm, colour = species))+
+  geom_point() +
+  facet_wrap(~species) # esse deixa melhor a visualização dentro de cada especie, pois as separam em cada painel
+# sendo assim mais limpo a visualização.
+
+# 6 - Why does the following yield two separate legends? How would you
+# fix it to combine the two legends? 
+
+ggplot(data = penguins,
+  mapping = aes(x = bill_length_mm, y = bill_depth_mm,
+    color = species, shape = species)) +
+  geom_point() +
+  labs(color = "Species") # o que mudou no titulo para mim é que uma está em maiuscula a primeira letra e a outra não
+# o outro titulo é "especies" . Elas vestem a mesma variavel mas uma trata apenas cores doferentes e a outra formas 
+# diferentes, no qual agora cada especies tem sua cor e forma distinta. 
+
+ggplot(data = penguins,
+       mapping = aes(x = bill_length_mm, y = bill_depth_mm,
+                     color = species, shape = species)) +
+  geom_point() +
+  labs(color = "Species", shape = "Species") # Fiz assim e juntou as duas legendas agora
+  
+# 7 - Create the two following stacked bar plots. Which question can you
+# answer with the first one? Which question can you answer with the
+# second one?
+
+ggplot(penguins, aes(x = island, fill = species)) +
+  geom_bar(position = "fill") # esse é o grafico de cada ilha e sua proporção de especies
+# ilha Biscoe 74% de Gento e 26% Adelie. Ilha Dream, 53% de chistrap e 47% de Adelie. 
+# Ilha Torgersen 100% de Adelie
+ggplot(penguins, aes(x = species, fill = island)) +
+  geom_bar(position = "fill") # Esse é o inverso do anterior, para cada especie sua proporção
+# por ilha, logo: Especie Adelie tem 33% em Torgensen, 40% em Dream e 27% em Biscoe
+# Chinstrap tem 100% em Dream e Gento 100% em Biscoe.
+
+# Pra mim o primeiro grafico responde melhor a pergunta "quais espécies vivem na ilha Biscoe?"
+# e o segundo "o"nde está concentrada a espécie Gentoo?"
 
 #### Final de capitulo 1 ####
