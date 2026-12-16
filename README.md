@@ -20,4 +20,8 @@ Além do aprendizado em R, também estou utilizando este projeto para me familia
 
 **13/12** – Falhei com os exercícios, vou tentar novamente com a cabeça fresca
 
-**14/12** – Terminei os exercicios finais do capitulo 1, ...
+**14/12** – Terminei os exercicios finais do capitulo 1
+
+**16/12** – Finalizado o capitulo 1, foi um total de 10 dias, não foram trabalhados todos esses 10 dias no script do capitulo 1
+Mas no tempo que estive trabalhando no livro, foi horas dedicadas somente a ele. Eu estou contente com esse progresso, creio que 
+se eu continuar, posso melhorar e ir conquistando uma independencia de IA.

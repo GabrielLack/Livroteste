@@ -1,4 +1,4 @@
-## Aqui vou os exercicios do livro R for Data Science, segunda edição de 2023, A lista de pacotes que o livro 
+## Aqui vou os exercicios do livro R for Data Science, segunda edição de 2023, capitulo 1 A lista de pacotes que o livro 
 # sugere no inicio pois caso haja mensagem de erro por não possuir o pacote que foi chamado, o mesmo deve estar nesta lista :)
 
 ------------------------------------------------------------------------------------------------------------------------------
@@ -557,3 +557,42 @@ ggplot(penguins, aes(x = species, fill = island)) +
 # e o segundo "o"nde está concentrada a espécie Gentoo?"
 
 #### Final de capitulo 1 ####
+
+## Salvando meus plots ##
+# usando o ggsave() 
+
+# por exemplo:
+
+ggplot(data = penguins,
+       mapping = aes(x = bill_length_mm, y = bill_depth_mm,
+                     color = species, shape = species)) +
+  geom_point() +
+  labs(color = "Species", shape = "Species")
+ggsave(filename = "penguin-plot.png") # vai salvar de acordo com o tamanho de minha aba de plots, eh mole ? kkkk
+#Isso acontece pq eu não estou especificando o "width" e o "height"
+
+# 1- Run the following lines of code. Which of the two plots is saved as
+# mpg-plot.png ? Why?
+
+ggplot(mpg, aes(x = class)) + 
+  geom_bar()
+ggplot(mpg, aes(x = cty, y = hwy)) + 
+  geom_point()
+ggsave("mpg-plot.png")
+
+# o ultimo é salvo, pois são dois grafico diferentes e eu criei apenas um png de salvamento, Na verdade pode ser por 
+# diversos fatores que eu ainda não sei bem, ma
+
+# 2- What do you need to change in the previous code to save the plot as a
+# PDF instead of a PNG? How could you find out what types of image
+# files would work in ggsave()?
+
+# acho que só trocando png por pdf, deixa eu ver
+ggplot(mpg, aes(x = cty, y = hwy)) + 
+  geom_point()
+ggsave("mpg-plot.pdf") # isso mesmo
+# a pergunta é "files would work in ggsave()?" e eu digo, usando o ?ggsave e lendo o help
+?ggsave # aqui ja me diz que posso trabalhar além do png os seguintes: "eps", "ps", "tex" (pictex), "pdf", "jpeg", 
+# "tiff", "png", "bmp", "svg" or "wmf"
+
+# finalizado o capitulo 1

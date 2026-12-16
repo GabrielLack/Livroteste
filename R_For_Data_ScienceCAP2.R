@@ -1,0 +1,2 @@
+## Aqui vou os exercicios do livro R for Data Science, segunda edição de 2023, capitulo 2 A lista de pacotes que o livro 
+# sugere no inicio pois caso haja mensagem de erro por não possuir o pacote que foi chamado, o mesmo deve estar nesta lista :)
